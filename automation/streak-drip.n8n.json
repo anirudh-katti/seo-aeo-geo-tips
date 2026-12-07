@@ -1,0 +1,192 @@
+{
+  "name": "GitHub streak: SEO/AEO tips drip",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 0,
+              "triggerAtMinute": 10
+            }
+          ]
+        }
+      },
+      "id": "daily-trigger-(00:10)",
+      "name": "Daily trigger (00:10)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pick a random non-morning time today (Europe/London) and return it as a UTC ISO string.\nconst TZ = 'Europe/London';\nconst now = new Date();\nconst parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour12:false,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));\n// Eligible hours: afternoon/evening/night/pre-dawn. Blocked: 05:00-11:59. 0 dropped to avoid the ~00:10 trigger.\nconst hours = [12,13,14,15,16,17,18,19,20,21,22,23,1,2,3,4];\nconst hour = hours[Math.floor(Math.random()*hours.length)];\nconst minute = Math.floor(Math.random()*60);\nconst localStr = `${parts.year}-${parts.month}-${parts.day}T${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}:00`;\nconst asUTC = new Date(localStr + 'Z');\n// Determine London offset (GMT or BST) for that date.\nconst tn = new Intl.DateTimeFormat('en-US',{timeZone:TZ,timeZoneName:'shortOffset'}).formatToParts(asUTC).find(p=>p.type==='timeZoneName').value;\nconst m = tn.match(/GMT([+-]\\d+)?/);\nconst offMin = (m && m[1]) ? parseInt(m[1],10)*60 : 0;\nconst targetUTC = new Date(asUTC.getTime() - offMin*60000);\nreturn [{ json: { waitUntil: targetUTC.toISOString(), chosenLocal: localStr + ' ' + TZ } }];\n"
+      },
+      "id": "pick-random-time",
+      "name": "Pick random time",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $json.waitUntil }}"
+      },
+      "id": "wait-until-that-time",
+      "name": "Wait until that time",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/anirudh-katti/seo-aeo-geo-tips/contents/README.md",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        }
+      },
+      "id": "get-readme",
+      "name": "Get README",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "REPLACE_ME",
+          "name": "GitHub (git-drip)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Append the next tip to README.md. Index = number of tips already published (marker count).\nconst TIPS = [{\"t\": \"Answer the question in the first sentence\", \"b\": \"AI engines quote the paragraph that states the answer outright. Lead with the one-line answer, then give the detail. Pages that bury the answer lose the citation to ones that open with it.\"}, {\"t\": \"Add a real FAQ block with FAQPage schema\", \"b\": \"Use the exact questions people type, answer each in 2-3 sentences, and mark it up with FAQPage schema. Answer engines lift these almost verbatim into AI answers and People Also Ask.\"}, {\"t\": \"One H1, questions as H2s\", \"b\": \"Make each heading a question a user actually asks. Crawlers and LLMs map headings to intents, so a structured page gets cited where a wall of text gets skipped.\"}, {\"t\": \"Put your NAP in plain text, not an image\", \"b\": \"Name, address and phone must be selectable text in the footer and on the contact page. Google and AI assistants cannot read a number baked into a graphic.\"}, {\"t\": \"Ship an honest llms.txt\", \"b\": \"List your key pages with one-line descriptions at /llms.txt so LLMs get a clean map of your site. Link only to pages that genuinely exist and describe them accurately.\"}, {\"t\": \"Do not block the AI crawlers you want traffic from\", \"b\": \"Check robots.txt. Blocking GPTBot, ClaudeBot or PerplexityBot opts you straight out of being cited in ChatGPT, Claude and Perplexity answers.\"}, {\"t\": \"Use real numbers and dates\", \"b\": \"'Cut response time to 2 hours' beats 'fast response'. LLMs favour specific, verifiable claims and will quote the version with the figure in it.\"}, {\"t\": \"Add Organization and Person schema with sameAs\", \"b\": \"Link your site to your LinkedIn, Crunchbase and GitHub via sameAs. It helps engines build one trusted entity for you instead of guessing the profiles are the same person.\"}, {\"t\": \"Write the meta description as the answer\", \"b\": \"It is often what AI Overviews and search snippets display. Make it a complete, benefit-led sentence, not a pile of keywords.\"}, {\"t\": \"Make 'near me' a real location page\", \"b\": \"One page per service area with local landmarks, directions and a map. Thin doorway pages get ignored; a genuinely local page earns the ranking.\"}, {\"t\": \"Keep paragraphs to two or three sentences\", \"b\": \"Dense blocks are hard for readers and for extractive models. Short, self-contained paragraphs are far easier to quote out of context.\"}, {\"t\": \"Earn citations on Reddit and forums\", \"b\": \"AI answer engines lean heavily on Reddit. A genuinely helpful answer in the right subreddit can surface your brand inside AI responses.\"}, {\"t\": \"Add a TL;DR to long posts\", \"b\": \"A two or three line summary at the top hands LLMs a ready-made extract and gives readers a reason to stay. Lead with the conclusion.\"}, {\"t\": \"Fix your internal links\", \"b\": \"Link related pages with descriptive anchor text, never 'click here'. It spreads authority and tells crawlers what each page is about.\"}, {\"t\": \"Use a table for any comparison\", \"b\": \"Pricing, specs, plans. Tables are structured data LLMs parse cleanly and reproduce in answers, where the same data in a paragraph rarely gets quoted.\"}, {\"t\": \"Date-stamp your content and keep it true\", \"b\": \"Show 'updated {date}' and mean it. Freshness is a ranking and citation signal, so a visibly current page beats a stale one.\"}, {\"t\": \"Claim and fill your Google Business Profile\", \"b\": \"Hours, categories, photos, Q&A, posts. It is the single biggest local visibility lever and feeds both Maps and AI local answers.\"}, {\"t\": \"Write alt text that describes, not stuffs\", \"b\": \"Say what the image shows in plain language. It helps accessibility, image search, and gives models context for the surrounding page.\"}, {\"t\": \"Make one page the definitive answer\", \"b\": \"Pick a question you want to own and write the best page on the internet for it. Depth and clarity beat ten thin posts on the same topic.\"}, {\"t\": \"Speed protects your crawl budget\", \"b\": \"A slow site gets crawled less. Compress images, lazy-load below the fold and keep Core Web Vitals green so more pages get indexed.\"}, {\"t\": \"Use the schema type you actually have\", \"b\": \"Article, Product, Service, Review, Event, Recipe. The right type tells engines exactly what the page is and unlocks rich results.\"}, {\"t\": \"Write for the follow-up question\", \"b\": \"After you answer, resolve the obvious next question on the same page. AI engines reward pages that settle the whole intent, not just the first query.\"}, {\"t\": \"Build your entity beyond your own site\", \"b\": \"Wikidata, reputable directories, industry mentions. Entity recognition depends on being referenced across trusted sources, not only on your domain.\"}, {\"t\": \"Do not hide important content in tabs\", \"b\": \"Some crawlers do not expand accordions and tabs. Keep anything you want indexed in the initial HTML of the page.\"}, {\"t\": \"Put a credentialed author on every article\", \"b\": \"A named author with a linked bio signals experience and trust. Anonymous content is trusted and cited noticeably less.\"}, {\"t\": \"Canonicalise to stop self-competition\", \"b\": \"Duplicate or near-duplicate pages split your ranking. Point them to one canonical URL so the authority consolidates on a single page.\"}, {\"t\": \"Answer 'what is' and 'how to' explicitly\", \"b\": \"These queries trigger AI Overviews most often. A clearly labelled definition or numbered step list is prime citation material.\"}, {\"t\": \"Submit your sitemap and ping IndexNow\", \"b\": \"Tell Google and Bing the moment a page changes. IndexNow notifies Bing and its partners instantly instead of waiting for a recrawl.\"}, {\"t\": \"Publish a stat others will cite\", \"b\": \"Run a small survey or benchmark and publish the number. Being the primary source gets you linked and quoted across the web and in AI answers.\"}, {\"t\": \"Match the page to the search intent\", \"b\": \"Informational query gets a guide, commercial gets a comparison, transactional gets a product page. Intent mismatch is why good pages still do not rank.\"}];\nconst data = $input.first().json;\nconst b64 = String(data.content || '').replace(/\\s/g,'');\nconst current = Buffer.from(b64, 'base64').toString('utf8');\nconst marker = '<!-- tip -->';\nconst count = (current.match(/<!-- tip -->/g) || []).length;\nconst idx = count % TIPS.length;\nconst tip = TIPS[idx];\nconst today = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'short',year:'numeric'}).format(new Date());\nconst entry = `\\n${marker}\\n### ${today} — ${tip.t}\\n\\n${tip.b}\\n`;\nconst updated = current + entry;\nconst newContent = Buffer.from(updated,'utf8').toString('base64');\nconst author = { name: 'Anirudh Katti', email: '226183251+anirudh-katti@users.noreply.github.com' };\nconst body = { message: `Add tip: ${tip.t}`, content: newContent, sha: data.sha, committer: author, author: author };\nreturn [{ json: { body, remaining: TIPS.length - 1 - idx, publishedIndex: idx } }];\n"
+      },
+      "id": "build-tip-commit",
+      "name": "Build tip commit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://api.github.com/repos/anirudh-katti/seo-aeo-geo-tips/contents/README.md",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}"
+      },
+      "id": "commit-tip",
+      "name": "Commit tip",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "REPLACE_ME",
+          "name": "GitHub (git-drip)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily trigger (00:10)": {
+      "main": [
+        [
+          {
+            "node": "Pick random time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick random time": {
+      "main": [
+        [
+          {
+            "node": "Wait until that time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait until that time": {
+      "main": [
+        [
+          {
+            "node": "Get README",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get README": {
+      "main": [
+        [
+          {
+            "node": "Build tip commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build tip commit": {
+      "main": [
+        [
+          {
+            "node": "Commit tip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Europe/London",
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
