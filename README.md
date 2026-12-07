@@ -12,3 +12,8 @@ A new tip lands most days. Star the repo to follow along.
 ### 07 Dec 2026: Answer the question in the first sentence
 
 AI engines quote the paragraph that states the answer outright. Lead with the one-line answer, then give the detail. Pages that bury the answer lose the citation to ones that open with it.
+
+<!-- tip -->
+### 07 Dec 2026: Add a real FAQ block with FAQPage schema
+
+Use the exact questions people type, answer each in 2-3 sentences, and mark it up with FAQPage schema. Answer engines lift these almost verbatim into AI answers and People Also Ask.
