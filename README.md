@@ -17,3 +17,8 @@ AI engines quote the paragraph that states the answer outright. Lead with the on
 ### 07 Dec 2026: Add a real FAQ block with FAQPage schema
 
 Use the exact questions people type, answer each in 2-3 sentences, and mark it up with FAQPage schema. Answer engines lift these almost verbatim into AI answers and People Also Ask.
+
+<!-- tip -->
+### 08 Dec 2026: One H1, questions as H2s
+
+Make each heading a question a user actually asks. Crawlers and LLMs map headings to intents, so a structured page gets cited where a wall of text gets skipped.
