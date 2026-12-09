@@ -22,3 +22,8 @@ Use the exact questions people type, answer each in 2-3 sentences, and mark it u
 ### 08 Dec 2026: One H1, questions as H2s
 
 Make each heading a question a user actually asks. Crawlers and LLMs map headings to intents, so a structured page gets cited where a wall of text gets skipped.
+
+<!-- tip -->
+### 09 Dec 2026: Put your NAP in plain text, not an image
+
+Name, address and phone must be selectable text in the footer and on the contact page. Google and AI assistants cannot read a number baked into a graphic.
