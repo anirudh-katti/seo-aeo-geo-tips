@@ -27,3 +27,8 @@ Make each heading a question a user actually asks. Crawlers and LLMs map heading
 ### 09 Dec 2026: Put your NAP in plain text, not an image
 
 Name, address and phone must be selectable text in the footer and on the contact page. Google and AI assistants cannot read a number baked into a graphic.
+
+<!-- tip -->
+### 10 Dec 2026: Ship an honest llms.txt
+
+List your key pages with one-line descriptions at /llms.txt so LLMs get a clean map of your site. Link only to pages that genuinely exist and describe them accurately.
