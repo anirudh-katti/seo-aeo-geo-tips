@@ -32,3 +32,8 @@ Name, address and phone must be selectable text in the footer and on the contact
 ### 10 Dec 2026: Ship an honest llms.txt
 
 List your key pages with one-line descriptions at /llms.txt so LLMs get a clean map of your site. Link only to pages that genuinely exist and describe them accurately.
+
+<!-- tip -->
+### 11 Dec 2026: Do not block the AI crawlers you want traffic from
+
+Check robots.txt. Blocking GPTBot, ClaudeBot or PerplexityBot opts you straight out of being cited in ChatGPT, Claude and Perplexity answers.
