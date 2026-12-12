@@ -37,3 +37,8 @@ List your key pages with one-line descriptions at /llms.txt so LLMs get a clean 
 ### 11 Dec 2026: Do not block the AI crawlers you want traffic from
 
 Check robots.txt. Blocking GPTBot, ClaudeBot or PerplexityBot opts you straight out of being cited in ChatGPT, Claude and Perplexity answers.
+
+<!-- tip -->
+### 12 Dec 2026: Use real numbers and dates
+
+'Cut response time to 2 hours' beats 'fast response'. LLMs favour specific, verifiable claims and will quote the version with the figure in it.
