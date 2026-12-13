@@ -42,3 +42,8 @@ Check robots.txt. Blocking GPTBot, ClaudeBot or PerplexityBot opts you straight 
 ### 12 Dec 2026: Use real numbers and dates
 
 'Cut response time to 2 hours' beats 'fast response'. LLMs favour specific, verifiable claims and will quote the version with the figure in it.
+
+<!-- tip -->
+### 13 Dec 2026: Add Organization and Person schema with sameAs
+
+Link your site to your LinkedIn, Crunchbase and GitHub via sameAs. It helps engines build one trusted entity for you instead of guessing the profiles are the same person.
