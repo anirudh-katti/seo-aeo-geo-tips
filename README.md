@@ -47,3 +47,8 @@ Check robots.txt. Blocking GPTBot, ClaudeBot or PerplexityBot opts you straight 
 ### 13 Dec 2026: Add Organization and Person schema with sameAs
 
 Link your site to your LinkedIn, Crunchbase and GitHub via sameAs. It helps engines build one trusted entity for you instead of guessing the profiles are the same person.
+
+<!-- tip -->
+### 14 Dec 2026: Write the meta description as the answer
+
+It is often what AI Overviews and search snippets display. Make it a complete, benefit-led sentence, not a pile of keywords.
