@@ -52,3 +52,8 @@ Link your site to your LinkedIn, Crunchbase and GitHub via sameAs. It helps engi
 ### 14 Dec 2026: Write the meta description as the answer
 
 It is often what AI Overviews and search snippets display. Make it a complete, benefit-led sentence, not a pile of keywords.
+
+<!-- tip -->
+### 15 Dec 2026: Make 'near me' a real location page
+
+One page per service area with local landmarks, directions and a map. Thin doorway pages get ignored; a genuinely local page earns the ranking.
