@@ -62,3 +62,8 @@ One page per service area with local landmarks, directions and a map. Thin doorw
 ### 16 Dec 2026: Keep paragraphs to two or three sentences
 
 Dense blocks are hard for readers and for extractive models. Short, self-contained paragraphs are far easier to quote out of context.
+
+<!-- tip -->
+### 17 Dec 2026: Earn citations on Reddit and forums
+
+AI answer engines lean heavily on Reddit. A genuinely helpful answer in the right subreddit can surface your brand inside AI responses.
