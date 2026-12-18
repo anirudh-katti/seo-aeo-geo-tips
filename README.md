@@ -67,3 +67,8 @@ Dense blocks are hard for readers and for extractive models. Short, self-contain
 ### 17 Dec 2026: Earn citations on Reddit and forums
 
 AI answer engines lean heavily on Reddit. A genuinely helpful answer in the right subreddit can surface your brand inside AI responses.
+
+<!-- tip -->
+### 18 Dec 2026: Add a TL;DR to long posts
+
+A two or three line summary at the top hands LLMs a ready-made extract and gives readers a reason to stay. Lead with the conclusion.
