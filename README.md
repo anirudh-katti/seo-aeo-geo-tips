@@ -72,3 +72,8 @@ AI answer engines lean heavily on Reddit. A genuinely helpful answer in the righ
 ### 18 Dec 2026: Add a TL;DR to long posts
 
 A two or three line summary at the top hands LLMs a ready-made extract and gives readers a reason to stay. Lead with the conclusion.
+
+<!-- tip -->
+### 19 Dec 2026: Fix your internal links
+
+Link related pages with descriptive anchor text, never 'click here'. It spreads authority and tells crawlers what each page is about.
