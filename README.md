@@ -77,3 +77,8 @@ A two or three line summary at the top hands LLMs a ready-made extract and gives
 ### 19 Dec 2026: Fix your internal links
 
 Link related pages with descriptive anchor text, never 'click here'. It spreads authority and tells crawlers what each page is about.
+
+<!-- tip -->
+### 20 Dec 2026: Use a table for any comparison
+
+Pricing, specs, plans. Tables are structured data LLMs parse cleanly and reproduce in answers, where the same data in a paragraph rarely gets quoted.
