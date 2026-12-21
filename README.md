@@ -82,3 +82,8 @@ Link related pages with descriptive anchor text, never 'click here'. It spreads 
 ### 20 Dec 2026: Use a table for any comparison
 
 Pricing, specs, plans. Tables are structured data LLMs parse cleanly and reproduce in answers, where the same data in a paragraph rarely gets quoted.
+
+<!-- tip -->
+### 21 Dec 2026: Date-stamp your content and keep it true
+
+Show 'updated {date}' and mean it. Freshness is a ranking and citation signal, so a visibly current page beats a stale one.
