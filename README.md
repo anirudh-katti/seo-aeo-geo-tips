@@ -87,3 +87,8 @@ Pricing, specs, plans. Tables are structured data LLMs parse cleanly and reprodu
 ### 21 Dec 2026: Date-stamp your content and keep it true
 
 Show 'updated {date}' and mean it. Freshness is a ranking and citation signal, so a visibly current page beats a stale one.
+
+<!-- tip -->
+### 22 Dec 2026: Claim and fill your Google Business Profile
+
+Hours, categories, photos, Q&A, posts. It is the single biggest local visibility lever and feeds both Maps and AI local answers.
