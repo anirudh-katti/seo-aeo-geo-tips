@@ -92,3 +92,8 @@ Show 'updated {date}' and mean it. Freshness is a ranking and citation signal, s
 ### 22 Dec 2026: Claim and fill your Google Business Profile
 
 Hours, categories, photos, Q&A, posts. It is the single biggest local visibility lever and feeds both Maps and AI local answers.
+
+<!-- tip -->
+### 23 Dec 2026: Write alt text that describes, not stuffs
+
+Say what the image shows in plain language. It helps accessibility, image search, and gives models context for the surrounding page.
