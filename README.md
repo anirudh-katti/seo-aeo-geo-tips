@@ -97,3 +97,8 @@ Hours, categories, photos, Q&A, posts. It is the single biggest local visibility
 ### 23 Dec 2026: Write alt text that describes, not stuffs
 
 Say what the image shows in plain language. It helps accessibility, image search, and gives models context for the surrounding page.
+
+<!-- tip -->
+### 24 Dec 2026: Make one page the definitive answer
+
+Pick a question you want to own and write the best page on the internet for it. Depth and clarity beat ten thin posts on the same topic.
