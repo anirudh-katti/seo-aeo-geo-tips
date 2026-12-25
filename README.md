@@ -102,3 +102,8 @@ Say what the image shows in plain language. It helps accessibility, image search
 ### 24 Dec 2026: Make one page the definitive answer
 
 Pick a question you want to own and write the best page on the internet for it. Depth and clarity beat ten thin posts on the same topic.
+
+<!-- tip -->
+### 25 Dec 2026: Speed protects your crawl budget
+
+A slow site gets crawled less. Compress images, lazy-load below the fold and keep Core Web Vitals green so more pages get indexed.
