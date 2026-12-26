@@ -107,3 +107,8 @@ Pick a question you want to own and write the best page on the internet for it. 
 ### 25 Dec 2026: Speed protects your crawl budget
 
 A slow site gets crawled less. Compress images, lazy-load below the fold and keep Core Web Vitals green so more pages get indexed.
+
+<!-- tip -->
+### 26 Dec 2026: Use the schema type you actually have
+
+Article, Product, Service, Review, Event, Recipe. The right type tells engines exactly what the page is and unlocks rich results.
