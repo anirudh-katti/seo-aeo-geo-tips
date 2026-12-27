@@ -112,3 +112,8 @@ A slow site gets crawled less. Compress images, lazy-load below the fold and kee
 ### 26 Dec 2026: Use the schema type you actually have
 
 Article, Product, Service, Review, Event, Recipe. The right type tells engines exactly what the page is and unlocks rich results.
+
+<!-- tip -->
+### 27 Dec 2026: Write for the follow-up question
+
+After you answer, resolve the obvious next question on the same page. AI engines reward pages that settle the whole intent, not just the first query.
