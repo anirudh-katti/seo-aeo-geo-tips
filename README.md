@@ -117,3 +117,8 @@ Article, Product, Service, Review, Event, Recipe. The right type tells engines e
 ### 27 Dec 2026: Write for the follow-up question
 
 After you answer, resolve the obvious next question on the same page. AI engines reward pages that settle the whole intent, not just the first query.
+
+<!-- tip -->
+### 28 Dec 2026: Build your entity beyond your own site
+
+Wikidata, reputable directories, industry mentions. Entity recognition depends on being referenced across trusted sources, not only on your domain.
