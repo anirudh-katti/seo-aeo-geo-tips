@@ -122,3 +122,8 @@ After you answer, resolve the obvious next question on the same page. AI engines
 ### 28 Dec 2026: Build your entity beyond your own site
 
 Wikidata, reputable directories, industry mentions. Entity recognition depends on being referenced across trusted sources, not only on your domain.
+
+<!-- tip -->
+### 29 Dec 2026: Do not hide important content in tabs
+
+Some crawlers do not expand accordions and tabs. Keep anything you want indexed in the initial HTML of the page.
