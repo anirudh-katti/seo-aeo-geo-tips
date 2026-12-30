@@ -127,3 +127,8 @@ Wikidata, reputable directories, industry mentions. Entity recognition depends o
 ### 29 Dec 2026: Do not hide important content in tabs
 
 Some crawlers do not expand accordions and tabs. Keep anything you want indexed in the initial HTML of the page.
+
+<!-- tip -->
+### 30 Dec 2026: Put a credentialed author on every article
+
+A named author with a linked bio signals experience and trust. Anonymous content is trusted and cited noticeably less.
