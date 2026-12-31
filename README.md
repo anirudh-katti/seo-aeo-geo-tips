@@ -132,3 +132,8 @@ Some crawlers do not expand accordions and tabs. Keep anything you want indexed 
 ### 30 Dec 2026: Put a credentialed author on every article
 
 A named author with a linked bio signals experience and trust. Anonymous content is trusted and cited noticeably less.
+
+<!-- tip -->
+### 31 Dec 2026: Canonicalise to stop self-competition
+
+Duplicate or near-duplicate pages split your ranking. Point them to one canonical URL so the authority consolidates on a single page.
