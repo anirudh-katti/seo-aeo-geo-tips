@@ -142,3 +142,8 @@ Duplicate or near-duplicate pages split your ranking. Point them to one canonica
 ### 01 Jan 2027: Answer 'what is' and 'how to' explicitly
 
 These queries trigger AI Overviews most often. A clearly labelled definition or numbered step list is prime citation material.
+
+<!-- tip -->
+### 02 Jan 2027: Submit your sitemap and ping IndexNow
+
+Tell Google and Bing the moment a page changes. IndexNow notifies Bing and its partners instantly instead of waiting for a recrawl.
